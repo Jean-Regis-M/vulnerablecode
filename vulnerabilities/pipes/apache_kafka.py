@@ -8,6 +8,8 @@
 #
 
 
+import re
+
 from univers.version_constraint import VersionConstraint
 from univers.versions import SemverVersion
 
@@ -39,7 +41,9 @@ def parse_range(raw_range):
     if ":" in raw_range:
         raw_range = raw_range.partition(":")[-1]
 
-    raw_range = raw_range.replace("to", "-")
+    # Drop a leading component label such as "Apache Kafka Clients (kafka-clients)".
+    raw_range = raw_range.rpartition(")")[-1]
+    raw_range = re.sub(r"\b(?:to|through)\b", "-", raw_range)
     raw_range = raw_range.replace("and", "").replace("later", "")
     raw_range = raw_range.strip()
     parsed_range = []

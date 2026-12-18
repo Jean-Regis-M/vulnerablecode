@@ -91,3 +91,21 @@ class TestPipeApacheKafka(TestCase):
         expected_affected = [">=2.3.0", "<=3.3.2"]
 
         self.assertCountEqual(result_affected, expected_affected)
+
+    def test_vulnerability_pipes_apache_kafka_parse_range_through(self):
+        affected = "2.4.0 through 4.2.1, 4.3.0 through 4.3.1"
+
+        result_affected = parse_range(affected)
+        result_affected = [str(const) for const in result_affected]
+        expected_affected = [">=2.4.0", "<=4.2.1", ">=4.3.0", "<=4.3.1"]
+
+        self.assertCountEqual(result_affected, expected_affected)
+
+    def test_vulnerability_pipes_apache_kafka_parse_range_component_label(self):
+        affected = "Apache Kafka Clients (kafka-clients) 0.11.0 through 3.9.1, 4.0.0"
+
+        result_affected = parse_range(affected)
+        result_affected = [str(const) for const in result_affected]
+        expected_affected = [">=0.11.0", "<=3.9.1", "4.0.0"]
+
+        self.assertCountEqual(result_affected, expected_affected)
